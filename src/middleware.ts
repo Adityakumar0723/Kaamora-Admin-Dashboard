@@ -18,7 +18,13 @@ async function hasValidSession(req: NextRequest): Promise<boolean> {
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (pathname.startsWith("/login") || pathname.startsWith("/api/login") || pathname.startsWith("/_next")) {
+  if (
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/signup") ||
+    pathname.startsWith("/api/login") ||
+    pathname.startsWith("/api/signup") ||
+    pathname.startsWith("/_next")
+  ) {
     return NextResponse.next();
   }
 

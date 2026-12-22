@@ -14,12 +14,17 @@ here is cached long-term on either side.
 ## Setup
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in the values (see below).
-3. On the KAAMORA side, set the matching `CONTROL_API_KEY` environment
+2. Create a free Postgres database just for this app (e.g. a new Neon
+   project, or Vercel Postgres) — this only ever stores this dashboard's
+   own admin accounts (email + password hash), nothing from KAAMORA.
+3. Copy `.env.example` to `.env.local` and fill in `DATABASE_URL` (the
+   database from step 2) and `ADMIN_SESSION_SECRET`.
+4. On the KAAMORA side, set the matching `CONTROL_API_KEY` environment
    variable (same value as `KAAMORA_CONTROL_KEY` here) — in Vercel's
    project settings for KAAMORA, and redeploy it once after adding it.
-4. `npm run dev`, then sign in with `ADMIN_EMAIL` / the password you
-   hashed into `ADMIN_PASSWORD_HASH`.
+5. `npm run dev`, open `/signup` to create the first (owner) account —
+   this only works once, before any account exists; after that, sign in
+   at `/login` and add teammates by signing up while already signed in.
 
 ## Deploying
 

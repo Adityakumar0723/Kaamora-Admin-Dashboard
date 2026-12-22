@@ -74,6 +74,13 @@ export function LoginForm() {
       >
         {loading ? "Signing in…" : "Sign in"}
       </button>
+
+      <p className="text-xs text-center text-[var(--ink-500)]">
+        No account yet?{" "}
+        <a href="/signup" className="font-semibold text-[var(--brand)]">
+          Create the owner account
+        </a>
+      </p>
     </form>
   );
 }
