@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #147c6c;
+  --brand-deep: #105b51;
+  --ink: #15201e;
+  --ink-500: #5b6966;
+  --line: #e4e0d6;
+  --cream: #f7f2e9;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+}
